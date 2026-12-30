@@ -2,6 +2,8 @@
 
 A compact WordPress administrator utility by **Joseph (Joe) Calcagno** · [jcal.pro](https://jcal.pro/).
 
+Identify WordPress response-time issues, investigate inconsistent performance, and quickly assess your hosting environment through lightweight, authenticated REST API testing.
+
 Pulse Deck turns a few useful hosting details into a readable dashboard, with an interactive five-request, same-origin REST latency test. Built as a small, inspectable PHP, JavaScript and CSS portfolio project.
 
 ## Install
