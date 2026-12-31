@@ -7,13 +7,15 @@
 
 namespace JcalPro\PulseDeck;
 
+use JcalPro\Admin\Navigation;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Keeps the admin screen, assets, and REST endpoint in a single namespace.
  */
 final class Plugin {
-	const VERSION    = '1.1.0';
+	const VERSION    = '1.1.1';
 	const SLUG       = 'jcalpro-pulse-deck';
 	const CAPABILITY = 'manage_options';
 	const REST_NS    = 'jcalpro-pulse-deck/v1';
@@ -21,8 +23,6 @@ final class Plugin {
 	/** @var string Main plugin file, used to resolve asset and view paths. */
 	private $plugin_file;
 
-	/** @var string|false Hook suffix for the plugin's admin page. */
-	private $page_hook = false;
 
 	/**
 	 * Register integration hooks. Nothing runs on an interval or activation.
@@ -32,7 +32,7 @@ final class Plugin {
 	public static function boot( $plugin_file ) {
 		$plugin = new self( $plugin_file );
 
-		add_action( 'admin_menu', array( $plugin, 'register_menu' ) );
+		add_action( 'init', array( $plugin, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $plugin, 'enqueue_assets' ) );
 		add_action( 'rest_api_init', array( $plugin, 'register_routes' ) );
 	}
@@ -42,13 +42,16 @@ final class Plugin {
 		$this->plugin_file = $plugin_file;
 	}
 
-	/** Register a single administrator-only item under Tools. */
+	/** Register the administrator-only tool with the shared JCALPRO menu. */
 	public function register_menu() {
-		$this->page_hook = add_management_page(
-			__( 'JCALPRO Pulse Deck', 'jcalpro-pulse-deck' ),
-			__( 'Pulse Deck', 'jcalpro-pulse-deck' ),
-			self::CAPABILITY,
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		Navigation::add_tool(
 			self::SLUG,
+			__( 'Pulse Deck', 'jcalpro-pulse-deck' ),
+			__( 'Measure authenticated WordPress REST response times and inspect the current hosting environment.', 'jcalpro-pulse-deck' ),
 			array( $this, 'render_page' )
 		);
 	}
@@ -59,7 +62,8 @@ final class Plugin {
 	 * @param string $hook_suffix Current admin page hook.
 	 */
 	public function enqueue_assets( $hook_suffix ) {
-		if ( ! $this->page_hook || $hook_suffix !== $this->page_hook || ! current_user_can( self::CAPABILITY ) ) {
+		$page_hook = Navigation::hook( self::SLUG );
+		if ( ! $page_hook || $hook_suffix !== $page_hook || ! current_user_can( self::CAPABILITY ) ) {
 			return;
 		}
 

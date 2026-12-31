@@ -2,18 +2,18 @@
 
 A compact WordPress administrator utility by **Joseph (Joe) Calcagno** · [jcal.pro](https://jcal.pro/).
 
-Identify WordPress response-time issues, investigate inconsistent performance, and quickly assess your hosting environment through lightweight, authenticated REST API testing.
-
 Pulse Deck turns a few useful hosting details into a readable dashboard, with an interactive five-request, same-origin REST latency test. Built as a small, inspectable PHP, JavaScript and CSS portfolio project.
 
 ## Install
 
 1. Zip the complete `jcalpro-pulse-deck` folder (or use the supplied install ZIP).
 2. In a **staging** WordPress site, go to Plugins → Add New → Upload Plugin.
-3. Install and activate, then open **Tools → Pulse Deck**.
+3. Install and activate, then open **JCALPRO → Pulse Deck**.
 4. Click **Run 5-request pulse**.
 
 Requires WordPress 6.2+ and PHP 7.4+ with a modern browser.
+
+Pulse Deck uses the shared JCALPRO menu, even when installed on its own. Existing JCALPRO tools appear under the same menu when active.
 
 ## What it measures
 
@@ -44,6 +44,7 @@ The plugin does not collect passwords, configuration files, client information o
 | --- | --- |
 | `jcalpro-pulse-deck.php` | WordPress plugin header and bootstrap |
 | `includes/class-jcalpro-pulse-deck.php` | Namespaced hooks, capability checks, REST route and snapshot |
+| `includes/class-jcalpro-navigation.php` | Shared, guarded JCALPRO administration menu |
 | `views/admin-page.php` | Escaped, accessible admin markup |
 | `assets/jcalpro-pulse-deck.css` | Scoped, branded responsive styles |
 | `assets/jcalpro-pulse-deck.js` | Asynchronous requests and chart rendering |

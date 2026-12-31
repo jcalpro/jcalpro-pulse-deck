@@ -2,7 +2,7 @@
 /**
  * Plugin Name: JCALPRO Pulse Deck
  * Description: An interactive, read-only WordPress hosting snapshot and authenticated REST latency tester.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Joseph (Joe) Calcagno
@@ -18,6 +18,7 @@ namespace JcalPro\PulseDeck;
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/includes/class-jcalpro-navigation.php';
 require_once __DIR__ . '/includes/class-jcalpro-pulse-deck.php';
 
 Plugin::boot( __FILE__ );

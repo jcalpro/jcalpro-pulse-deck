@@ -3,7 +3,7 @@ Contributors: jcalpro
 Tags: diagnostics, hosting, rest-api, webops
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,9 +15,12 @@ JCALPRO Pulse Deck provides five sequential, authenticated, same-origin REST req
 == Installation ==
 1. Upload the plugin ZIP through Plugins > Add New > Upload Plugin.
 2. Activate it.
-3. Visit Tools > Pulse Deck as an administrator.
+3. Visit JCALPRO > Pulse Deck as an administrator.
 
 == Changelog ==
+= 1.1.1 =
+* Moved Pulse Deck into the shared JCALPRO administration menu alongside the other JCALPRO tools. Diagnostic behavior is unchanged.
+
 = 1.1.0 =
 * Added color-coded response-time ratings, threshold legend, and median PHP/WordPress processing time.
 

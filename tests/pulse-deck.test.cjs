@@ -85,7 +85,7 @@ function fixture(respond, options = {}) {
 	const context = {
 		document: { getElementById: () => deck },
 		window: {
-			location: { href: 'https://example.test/wp-admin/tools.php', origin: 'https://example.test' },
+			location: { href: 'https://example.test/wp-admin/admin.php?page=jcalpro-pulse-deck', origin: 'https://example.test' },
 			jcalproPulseDeck: config,
 			setTimeout: (callback, ms) => ms === 140 ? setTimeout(callback, 0) : 0,
 			clearTimeout
