@@ -2,7 +2,7 @@
 
 A compact WordPress administrator utility by **Joseph (Joe) Calcagno** · [jcal.pro](https://jcal.pro/).
 
-Pulse Deck turns a few useful hosting details into a readable dashboard, with an interactive five-request, same-origin REST latency test. Built as a small, inspectable PHP, JavaScript and CSS portfolio project.
+Pulse Deck provides a WordPress diagnostics dashboard with hosting environment details and an interactive five-request, same-origin REST latency test. It helps administrators investigate response times and identify performance bottlenecks.
 
 ## Install
 
@@ -54,7 +54,7 @@ The plugin does not collect passwords, configuration files, client information o
 
 Source is intentionally unminified and dependency-free. The PHP uses the `JcalPro\PulseDeck` namespace; DOM selectors, style variables, asset handles and REST namespace are prefixed with `jcalpro-`.
 
-This is an original portfolio project. No existing commercial plugin code or client data was used.
+Pulse Deck is an independently developed WordPress diagnostics utility.
 
 Run `node --test tests/pulse-deck.test.cjs` to exercise the browser controller with simulated DOM and REST responses. This is not a live WordPress or visual browser test.
 
